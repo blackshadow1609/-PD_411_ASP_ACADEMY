@@ -8,21 +8,21 @@
 
 <PageTitle>Students</PageTitle>
 
-<h1>Количество студентов: @context.Students.Count()</h1>
+<h1>Количество студентов: @Students.Count()</h1>
 
 <p>
     <a href="students/create">Create New</a>
 </p>
 
-<QuickGrid Class="table" Items="Students">
-    <PropertyColumn Property="student => student.stud_id" />
-    <PropertyColumn Property="student => student.last_name" />
-    <PropertyColumn Property="student => student.first_name" />
-    <PropertyColumn Property="student => student.middle_name" />
-    <PropertyColumn Property="student => student.birth_date" />
-    <PropertyColumn Property="student => student.email" />
-    <PropertyColumn Property="student => student.phone" />
-    <PropertyColumn Property="student => student.Group.group_name" />
+<QuickGrid Class="table" Items="@Students">
+    <PropertyColumn Property="student => student.stud_id" Title="ID студента" />
+    <PropertyColumn Property="student => student.last_name" Title="Фамилия" />
+    <PropertyColumn Property="student => student.first_name" Title="Имя" />
+    <PropertyColumn Property="student => student.middle_name" Title="Отчество" />
+    <PropertyColumn Property="student => student.Age" Title="Возраст" />  
+    <PropertyColumn Property="student => student.email" Title="Email" />
+    <PropertyColumn Property="student => student.phone" Title="Телефон" />
+    <PropertyColumn Property="student => student.Group.group_name" Title="Группа" />
 
     <TemplateColumn Context="student">
         <a href="@($"students/details?stud_id={student.stud_id}")">Details</a> |
